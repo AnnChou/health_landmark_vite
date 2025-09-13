@@ -1,0 +1,6 @@
+[
+  { "region": "Frontal", "activity": 82 },
+  { "region": "Parietal", "activity": 67 },
+  { "region": "Temporal", "activity": 74 },
+  { "region": "Occipital", "activity": 59 }
+]
