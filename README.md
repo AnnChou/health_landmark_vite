@@ -36,7 +36,7 @@ Refresh button to regenerate all mock data
 Smooth transitions and zooming for better UX
 
 --
-![Health Landmark Screenshot](./assets/screenshots/healthlandmark.png)
+![Health Landmark Screenshot](./public/healthlandmark.png)
 
 --
 # 🧱 Project Structure Overview
