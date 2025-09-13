@@ -12,17 +12,25 @@ const LungCapacityGauge = ({ capacity }) => {
     const height = 200;
     const radius = Math.min(width, height) / 2;
 
-    const arc = d3.arc()
+    const arcGenerator = d3.arc()
       .innerRadius(radius - 20)
       .outerRadius(radius)
-      .startAngle(0)
-      .endAngle((capacity / 100) * 2 * Math.PI);
+      .startAngle(0);
 
-    svg.append('g')
-      .attr('transform', `translate(${width / 2},${height / 2})`)
-      .append('path')
-      .attr('d', arc)
-      .attr('fill', 'green');
+    const g = svg.append('g')
+      .attr('transform', `translate(${width / 2},${height / 2})`);
+
+    const arcPath = g.append('path')
+      .datum({ endAngle: 0 })
+      .attr('fill', 'green')
+      .attr('d', arcGenerator);
+
+    arcPath.transition()
+      .duration(1000)
+      .attrTween('d', () => {
+        const interpolate = d3.interpolate(0, (capacity / 100) * 2 * Math.PI);
+        return t => arcGenerator({ endAngle: interpolate(t) });
+      });
 
     svg.append('text')
       .attr('x', width / 2)
